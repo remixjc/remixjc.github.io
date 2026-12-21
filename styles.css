@@ -1,0 +1,269 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0b14;
+  --surface: #131520;
+  --text: #f8f7ff;
+  --muted: #aaaec4;
+  --accent: #ff946b;
+  --border: #ffffff1f;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --bar: 76px;
+  scroll-padding-top: var(--bar);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(88%, 1200px); margin-inline: auto }
+button, input { font: inherit; background: none; color: inherit; border: 0; padding: 0 }
+button, a { cursor: pointer; color: inherit; transition: .2s }
+a { text-decoration: none }
+button:disabled { opacity: .38; cursor: default }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+svg:not(.sky) {
+  display: block; width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+svg.symbols, .sr, .skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.skip:focus { position: fixed; z-index: 10; background: var(--bg); padding: 10px }
+.reverse { transform: rotate(180deg) }
+.bar, nav, .git, .brand, .role, .actions, .actions a, .section-head, h2, .controls, .all, .project-name, .filters, .search, .talk, footer, footer a {
+  display: flex; align-items: center;
+}
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: #0b0c19eb; backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ffffff0d;
+}
+.bar { height: var(--bar); justify-content: space-between; position: relative }
+.brand { gap: 11px; font: 750 25px/1 var(--mono); letter-spacing: -1.4px }
+nav { gap: clamp(32px, 3.5vw, 52px); position: absolute; left: 50%; transform: translateX(-50%) }
+nav a { position: relative; font-weight: 500; font-size: 15px; color: #c6c7d6; padding: 10px 0; white-space: nowrap }
+nav a[aria-current] { color: var(--accent); font-weight: 600 }
+nav a[aria-current]::after { content: ""; position: absolute; bottom: 1px; left: 50%; width: 17px; margin-left: -8.5px; height: 2px; background: currentColor }
+.git { gap: 9px; font-size: 15px; font-weight: 600; padding: 7px 15px; border: 1px solid var(--border); border-radius: 10px; background: #ffffff04 }
+.git svg:last-child, .all svg, .talk svg, footer svg { width: 16px; height: 16px }
+#menu { display: none }
+
+/* Pixel skyline */
+.hero {
+  position: relative; isolation: isolate; background: #0e1024;
+  display: grid; align-items: center; height: clamp(430px, 34vw, 540px);
+}
+.landscape, .scene img, .sky, .landscape::after {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.landscape { overflow: hidden; z-index: -1 }
+.scene { position: absolute; right: calc((100% - min(100%, 1760px)) / 2); bottom: 0; width: min(100%, 1760px); aspect-ratio: 3 }
+.scene img { image-rendering: pixelated }
+.sky { stroke: none }
+.landscape::after {
+  content: "";
+  background: linear-gradient(0deg,var(--bg) 0%,#0a0b1455 9%,transparent 26%),
+    linear-gradient(90deg,#0e1024bf 0%,#0e102485 33%,#0e1024ac 42%,transparent 58%),
+    linear-gradient(180deg,#0e1024 0%,transparent 22%);
+}
+.intro { padding-bottom: 16px }
+.role { font: 600 14px var(--mono); color: #ffac86; text-transform: uppercase; letter-spacing: 2px; gap: 13px }
+.role svg { width: 32px; stroke-linejoin: miter; stroke-width: 2.4 }
+h1 { width: min(42vw,576px); margin: 27px 0 11px }
+h1 img { width: 100%; height: auto; display: block }
+.bio { font-size: clamp(17px,1.4vw,21px); color: #d5d6e5; letter-spacing: .7px }
+.actions { gap: 16px; margin-top: 36px }
+.actions a { gap: 11px; padding: 0 24px; justify-content: center; height: 52px; font-weight: 600; border-radius: 10px }
+.primary { color: #211319; background: linear-gradient(105deg,#ffac73,#ff8165); box-shadow: 0 6px 30px #fa734621, inset 0 1px #ffcc9d }
+.primary svg:first-child { width: 25px; height: 25px }
+.primary svg:last-child { width: 17px; stroke-width: 2.4 }
+.secondary { border: 1px solid #ffffff40; background: #ffffff07 }
+@keyframes ride { from {transform: translateX(-162px)} to {transform: translateX(200px)} }
+@keyframes glow { to { opacity: .16 } }
+@keyframes pass { 0% {transform: translate(90px,-35px);opacity:0} 7% {opacity:1} 20%,100% {transform:translate(-94px,37px);opacity:0} }
+@media (prefers-reduced-motion: no-preference) {
+  html, #games { scroll-behavior: smooth }
+  .train { animation: ride 19s linear -8s infinite }
+  .star { animation: glow 2.6s ease-in-out infinite alternate }
+  .late { animation-delay: -2s }
+  .comet { animation: pass 10s linear -1s infinite }
+}
+
+/* Arcade */
+.block { padding-top: 62px }
+#arcade { padding-top: 32px }
+.section-head { justify-content: space-between; gap: 22px; margin-bottom: 22px }
+h2 { font-size: 28px; line-height: 1.35; gap: 13px; letter-spacing: -.6px }
+h2 svg { color: var(--accent); width: 29px; height: 29px }
+#arcade-title svg { width: 34px; height: 34px }
+.all { margin-left: auto; gap: 7px; font-size: 15px; color: #d2d3e0 }
+.controls { gap: 10px }
+.controls button, .game i, #menu, .source { place-items: center; width: 38px; height: 38px }
+.controls button, .game i, .source { display: grid; border-radius: 50% }
+.controls button { border: 1px solid #ffffff36; background: #ffffff06 }
+#games {
+  --gap: 20px; --columns: 4;
+  display: grid; grid-auto-flow: column; gap: var(--gap);
+  grid-auto-columns: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+#games::-webkit-scrollbar { display: none }
+.game {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 14px; aspect-ratio: 1.39; background: var(--surface);
+  display: flex; justify-content: space-between; align-items: end;
+  padding: 19px 20px; scroll-snap-align: start;
+}
+.game img, .game::before, .game::after { position: absolute; inset: 0; width: 100%; height: 100% }
+.game img { object-fit: cover; z-index: -2; transition: transform .45s }
+.game::before { content: ""; z-index: -1; background: linear-gradient(0deg,#050612f5, #050612a6 25%,transparent 65%) }
+.game::after { content: ""; box-shadow: inset 0 0 0 1px #ffffff24; border-radius: inherit; transition: .25s }
+.game:focus-visible { outline-offset: -3px }
+.game strong { display: block; font-size: 21px; line-height: 1.3 }
+.game small { display: block; color: #d8d8e2; font-size: 13px; margin-top: 4px }
+.game i { background: #ffffff1c; border: 1px solid #ffffff4d; backdrop-filter: blur(8px); transition: .25s; margin-bottom: 3px }
+.game i svg { width: 16px; height: 16px }
+
+/* Project index */
+.search { width: 236px; gap: 9px; height: 41px; padding: 0 13px; color: var(--muted); border-radius: 10px; background: #ffffff05; border: 1px solid var(--border) }
+.search:focus-within { border-color: var(--accent) }
+.search svg { width: 17px }
+.search input { outline: none; font-size: 15px; color: var(--text); width: 100%; min-width: 0 }
+.search input::placeholder { color: #9699b1 }
+.filters { flex-wrap: wrap; gap: 6px; margin: 0 0 22px }
+.filters button, #more { font-size: 14px; font-weight: 500; padding: 7px 15px; color: #c0c1d2; border-radius: 8px }
+.filters [aria-pressed=true] { background: #ff946b20; color: var(--accent) }
+#list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+article { background: var(--surface); position: relative; border: 1px solid #ffffff14; border-radius: 14px; padding: 23px; transition: .2s }
+.project-name { gap: 14px; overflow-wrap: anywhere }
+.project-name img { border-radius: 10px; object-fit: cover; flex: none }
+.project-name > svg { width: 44px; height: 44px; border-radius: 10px; padding: 10px; background: #ffffff0b; color: #bfbed8 }
+article:has(.source) .project-name { padding-right: 36px }
+h3 { font-size: 18px; line-height: 1.4 }
+h3 a::after { position: absolute; inset: 0; content: ""; border-radius: 14px }
+h3 a svg { width: 14px; height: 14px; display: inline-block !important; margin-left: 7px; color: var(--muted) }
+article p { text-wrap: pretty; font-size: 15px; line-height: 1.75; margin-top: 15px; color: #b9bbce }
+.source { position: absolute; right: 15px; top: 26px; color: var(--muted) }
+#more { display: block; margin: 24px auto 0; border: 1px solid var(--border); padding: 10px 22px }
+.empty { color: var(--muted); padding-block: 38px; text-align: center }
+.empty button, .story a { color: #ffac86 }
+#about, footer { margin-top: 64px; border-top: 1px solid var(--border) }
+#about { display: grid; grid-template-columns: 1fr 2fr; align-items: start }
+.story { line-height: 1.95; color: #c8cadb; max-width: 750px }
+.story p + p { margin-top: 14px }
+.talk { gap: 10px; margin-top: 24px; width: fit-content; font-weight: 600 }
+footer { padding-block: 32px; justify-content: space-between; color: var(--muted); font-size: 14px }
+footer span { font-family: var(--mono) }
+footer a { gap: 7px }
+
+@media (hover: hover) {
+  nav a:hover, .all:hover, .source:hover, .filters button:hover, footer a:hover { color: var(--accent) }
+  .git:hover, .secondary:hover, .controls button:enabled:hover, #more:hover { border-color: #ffffff65; background: #ffffff12 }
+  .primary:hover { transform: translateY(-2px); filter: brightness(1.09) }
+  .game:hover img { transform: scale(1.06) }
+  .game:hover::after { box-shadow: inset 0 0 0 1px #ffffff60 }
+  .game:hover i { color: var(--bg); background: var(--accent); border-color: transparent }
+  article:hover { background: #191b28; border-color: #ffffff30 }
+  .story a:hover { text-decoration: underline }
+}
+@media (min-width: 1761px) {
+  .landscape { max-width: 1760px; margin: auto; mask-image: linear-gradient(90deg,transparent,black 15%,black 85%,transparent) }
+  .hero { background: linear-gradient(0deg,var(--bg),#0e1024 24%) }
+}
+@media (max-width: 1199px) {
+  .scene { width: 113%; right: -6% }
+  .game { padding: 15px; aspect-ratio: 1.22 }
+  .game strong { font-size: 18px }
+  .game i { width: 32px; height: 32px }
+  #games, #list { --gap: 15px; gap: var(--gap) }
+  article { padding: 19px }
+  .source { top: 22px; right: 10px }
+  h3 { font-size: 17px }
+}
+@media (max-width: 1000px) {
+  :root { --bar: 68px }
+  .wrap { width: 90% }
+  .hero { height: 385px }
+  .scene { width: 123%; right: -12% }
+  .landscape::after {
+    background: linear-gradient(0deg,var(--bg),transparent 21%),
+      linear-gradient(90deg,#0e1024 0%,#0e1024ef 32%,transparent 64%);
+  }
+  .scene { mask-image: linear-gradient(transparent,black 26%) }
+  h1 { width: 47vw; margin: 23px 0 10px }
+  .role { font-size: 12px }
+  .bio { font-size: 16px; letter-spacing: 0 }
+  .actions { margin-top: 28px; gap: 12px }
+  .actions a { height: 48px; font-size: 15px; padding: 0 18px }
+  .brand { font-size: 22px; gap: 8px }
+  .brand img { width: 30px; height: 30px }
+  .git { padding: 6px 10px; font-size: 14px }
+  nav { gap: 28px }
+  #games { --columns: 3 }
+  #list { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #about { grid-template-columns: 1fr; gap: 24px }
+  .filters button { padding: 7px 10px }
+  h2 { font-size: 25px }
+}
+@media (min-width: 1001px) and (max-width: 1140px) {
+  .scene { mask-image: linear-gradient(transparent,black 22%) }
+}
+@media (max-width: 740px) {
+  :root { --bar: 62px }
+  .git { margin-left: auto; padding: 9px; border: none; background: transparent }
+  .git span, .git svg:last-child { display: none }
+  .git svg:first-child { width: 23px; height: 23px }
+  #menu { display: grid; margin-left: 7px; justify-items: end; padding-right: 1px }
+  #menu[aria-expanded=true] { color: var(--accent) }
+  nav { top: 100%; width: 100vw; padding: 8px 5% 14px; justify-content: space-between; background: #0b0c19; border-bottom: 1px solid var(--border); gap: 0 }
+  .bar:has(#menu[aria-expanded=false]:not([hidden])) nav { display: none }
+  .hero { height: auto; padding: 41px 0 58vw; text-align: center }
+  .role, .actions { justify-content: center }
+  .role { font-size: 11px; letter-spacing: 1.6px; gap: 9px }
+  .role svg { width: 25px }
+  .intro { padding: 0 }
+  h1 { width: min(86vw,415px); margin: 20px auto 9px }
+  .bio { font-size: clamp(14px,4vw,17px) }
+  .actions { margin-top: 23px }
+  .actions a { gap: 8px; height: 46px; padding: 0 16px; font-size: 14px }
+  .primary svg:first-child { width: 22px }
+  .scene { width: 193%; right: 0; mask-image: linear-gradient(transparent 6%,black 29%) }
+  .landscape::after { background: linear-gradient(0deg,var(--bg),transparent 10%) }
+  #arcade { padding-top: 26px }
+  .block { padding-top: 40px }
+  .section-head { margin-bottom: 17px; gap: 13px }
+  h2 { font-size: 23px; gap: 9px }
+  h2 svg, #arcade-title svg { width: 25px; height: 25px }
+  .controls { gap: 7px }
+  .controls button { width: 34px; height: 34px }
+  .controls button svg { width: 17px }
+  .all { font-size: 14px; gap: 4px }
+  #games { --columns: 2; --gap: 13px }
+  .game { aspect-ratio: 1.42; padding: 16px }
+  .game strong { font-size: 19px }
+  #projects .section-head { flex-wrap: wrap }
+  .filters { gap: 4px; margin-bottom: 15px }
+  .filters button { padding: 7px 9px; font-size: 13px }
+  #about, footer { margin-top: 40px }
+  .story { font-size: 15px }
+  footer { font-size: 13px }
+}
+@media (max-width: 600px) {
+  #games { --columns: 1.28; margin-right: -5vw; padding-right: 5vw }
+  #list { grid-template-columns: minmax(0,1fr); gap: 12px }
+  article p { margin-top: 11px; font-size: 14px }
+  .search { width: 44%; height: 38px }
+  .search input { font-size: 16px }
+}
+@media (max-width: 370px) {
+  .actions a { padding: 0 12px }
+  .game { padding: 12px }
+  .section-head { gap: 8px }
+  .controls { gap: 4px }
+  .filters button { padding: 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

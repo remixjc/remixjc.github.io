@@ -1,14 +1,392 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>REMIXJC ARCADE · 游戏中心</title>
-  <meta http-equiv="refresh" content="0;url=/games-nav/">
-  <script>
-    window.location.replace("/games-nav/" + window.location.search + window.location.hash);
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b14">
+  <title>Jacob · remixjc — 独立开发者与游戏创作者</title>
+  <meta name="description" content="我是 Jacob（remixjc），开发跨平台工具，也制作网页游戏。进入游戏厅试玩逆核战线、霓虹裂隙和收摊前一小时，或浏览我的桌面应用、iOS 项目与开发记录。">
+  <link rel="canonical" href="https://ghio.remixjc.cn/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Jacob · 独立开发者与游戏创作者">
+  <meta property="og:image" content="https://ghio.remixjc.cn/assets/share.jpg">
+  <meta property="og:description" content="来我的游戏厅玩一局，或看看我做的跨平台工具和 iOS 应用。">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="home.js"></script>
 </head>
-<body>
-  <p>正在进入游戏中心... <a href="/games-nav/">如果没有自动跳转，请点击这里</a></p>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M9 6h6c4-1.5 5.6.4 6.4 5l1 5.6c.5 3-2.3 4.3-4.2 2.1L16 16H8l-2.2 2.7c-1.9 2.2-4.7.9-4.2-2.1l1-5.6C3.4 6.4 5 4.5 9 6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M5 18V5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h6"/></symbol>
+  </svg>
+  <a href="#arcade" class="skip">跳到游戏厅</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#home" class="brand"><img width="35" height="35" alt="" src="assets/mark.svg">remixjc</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#arcade">游戏厅</a>
+        <a href="#projects">项目</a>
+        <a href="#about">关于我</a>
+      </nav>
+      <a href="https://github.com/remixjc" class="git" aria-label="Jacob 的 GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#out"/></svg></a>
+      <button id="menu" hidden aria-expanded="false" aria-label="导航菜单" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="自我介绍">
+      <div class="landscape" aria-hidden="true">
+        <div class="scene">
+          <img src="assets/skyline.webp" alt="" width="1800" height="600" fetchpriority="high">
+          <svg class="sky" viewBox="0 0 600 200">
+            <defs>
+              <path id="spark" d="M-1 -3h2v2h2v2H1v2h-2V1h-2v-2h2Z" fill="#fff6cb"/>
+              <g id="car"><path fill="#24204b" d="M0 0h29v7H0z"/><path d="M0 0h29M0 5.5h29" stroke="#ef8896"/><path stroke="#ffdf9a" stroke-width="2" stroke-dasharray="3 1" d="M2 3h26"/></g>
+              <clipPath id="bridge"><path d="M314 128h257v13H314z"/></clipPath>
+            </defs>
+            <g clip-path="url(#bridge)"><g class="train">
+              <use href="#car" x="380" y="133"/><use href="#car" x="410" y="133"/><use href="#car" x="440" y="133"/>
+              <path d="M469 133h2l4 5v2h-6" fill="#34224e"/><path d="M472 137h3v2h-3z" fill="#fffee3"/>
+            </g></g>
+            <g class="star"><use href="#spark" x="285" y="50"/><use href="#spark" x="551" y="41"/><use href="#spark" x="401" y="34"/></g>
+            <g class="star late"><use href="#spark" x="343" y="20"/><use href="#spark" x="316" y="81"/><use href="#spark" x="503" y="70"/></g>
+            <g class="comet"><path stroke="#ffd6d6" d="M322 56l43-17"/><circle cx="322" cy="56" r="1.5" fill="white"/></g>
+            <!-- Rooftop cat, facing the sunset -->
+            <g transform="translate(520 130)" shape-rendering="crispEdges" fill="#08081a">
+              <path fill="#d07385" d="M0 1h2v2h5V2h1V0h1v6H8v3H1V8H0zM2 9h2v3H3v4H2v6H1v5h-2v-7h1v-5h1v-3h1z"/>
+              <path d="M1 2h1v1h1v1h4V3h1V2h1V1h1v6h1v2H9v3h1v2h2v3h2v3h1v6h-1v2H0v-7h1v-5h1v-3h1V9H1z"/>
+              <path fill="#fa9c70" d="M2 10h5v1H2z"/>
+              <path d="M13 25h6v-1h2v-2h3v-3h-2v-2h3v1h1v5h-2v2h-2v2h-3v1h-6z"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="wrap intro">
+        <p class="role"><svg viewBox="0 0 32 16"><path d="M0 10h6V2h6v12h6V6h6v4h8"/></svg>Developer &amp; Game Maker</p>
+        <h1><img src="assets/hello.svg" width="616" height="98" alt="Hi, I'm Jacob"></h1>
+        <p class="bio">独立开发者，专注跨平台工具与网页游戏。</p>
+        <div class="actions">
+          <a class="primary" href="/games-nav/"><svg><use href="#pad"/></svg>进入游戏厅<svg><use href="#out"/></svg></a>
+          <a class="secondary" href="#projects">浏览项目<svg><use href="#down"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="arcade" aria-labelledby="arcade-title">
+      <div class="section-head">
+        <h2 id="arcade-title"><svg><use href="#pad"/></svg>游戏厅</h2>
+        <a class="all" href="/games-nav/">全部游戏<svg><use href="#out"/></svg></a>
+        <div class="controls" hidden>
+          <button aria-label="上一组游戏" aria-controls="games" disabled><svg class="reverse"><use href="#arrow"/></svg></button>
+          <button aria-label="下一组游戏" aria-controls="games"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="games" tabindex="0" role="group" aria-label="10 款网页游戏，左右滑动浏览">
+        <a class="game" href="/corebreak/">
+          <img src="assets/games/corebreak.webp" alt="">
+          <span><strong>逆核战线</strong><small>横版机甲格斗</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/neon-rift/">
+          <img src="assets/games/neon-rift.webp" alt="">
+          <span><strong>霓虹裂隙</strong><small>竖屏 FPS</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/game-god/">
+          <img src="assets/games/game-god.webp" alt="">
+          <span><strong>九霄问道</strong><small>国风回合制 RPG</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/night-market-hour/">
+          <img src="assets/games/night-market-hour.webp" alt="">
+          <span><strong>收摊前一小时</strong><small>夜市经营</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/shuangjielong/">
+          <img loading="lazy" src="assets/games/neon.webp" alt="">
+          <span><strong>霓虹破阵</strong><small>3D 横版格斗</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/Play3D/">
+          <img loading="lazy" src="assets/games/prism.webp" alt="">
+          <span><strong>折光</strong><small>3D 打砖块</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/yanlanjianghu/">
+          <img loading="lazy" src="assets/games/wuxia.webp" alt="">
+          <span><strong>烟岚江湖</strong><small>像素武侠 RPG</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/game-legends/">
+          <img loading="lazy" src="assets/games/game-legends.webp" alt="">
+          <span><strong>传奇红名村</strong><small>复古动作 RPG</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/scanboom/">
+          <img loading="lazy" src="assets/games/mines.webp" alt="">
+          <span><strong>3D 扫雷</strong><small>经典益智</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+        <a class="game" href="/doupocangqiong-webgame/">
+          <img loading="lazy" src="assets/games/flame.webp" alt="">
+          <span><strong>异火之路</strong><small>剧情动作 RPG</small></span>
+          <i><svg><use href="#play"/></svg></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap block" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title"><svg><use href="#grid"/></svg>个人项目</h2>
+        <label class="search" hidden><svg><use href="#search"/></svg><input type="search" placeholder="搜索项目" aria-label="搜索项目" autocomplete="off"></label>
+      </div>
+      <div class="filters" hidden role="group" aria-label="按类别浏览">
+        <button aria-pressed="true">全部</button>
+        <button aria-pressed="false">设备工具</button>
+        <button aria-pressed="false">网络与服务</button>
+        <button aria-pressed="false">日常应用</button>
+        <button aria-pressed="false">游戏</button>
+        <button aria-pressed="false">开发与扩展</button>
+        <button aria-pressed="false">文档与记录</button>
+        <button aria-pressed="false">其他</button>
+      </div>
+      <p class="sr" role="status"></p>
+      <div id="list">
+        <article data-category="设备工具" data-repo="SerilaPortHelper">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/apps/SerilaPortHelper.png" alt=""><h3><a href="/SerilaPortHelper/">串口助手<svg><use href="#out"/></svg></a></h3></div>
+          <p>调试串口设备，支持模拟串口和定时发送。</p>
+          <a class="source" aria-label="串口助手 的 GitHub 仓库" href="https://github.com/remixjc/SerilaPortHelper"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="网络与服务" data-repo="dockerHelper">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/apps/dockerHelper.png" alt=""><h3><a href="/dockerHelper/">DockerHelper<svg><use href="#out"/></svg></a></h3></div>
+          <p>部署 Compose 项目，管理容器、查看日志。</p>
+          <a class="source" aria-label="DockerHelper 的 GitHub 仓库" href="https://github.com/remixjc/dockerHelper"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="设备工具" data-repo="Magic-Printer">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/apps/Magic-Printer.png" alt=""><h3><a href="/Magic-Printer/">魔法打印大师<svg><use href="#out"/></svg></a></h3></div>
+          <p>手机与电脑配对后，在局域网内预览并打印文件。</p>
+          <a class="source" aria-label="魔法打印大师 的 GitHub 仓库" href="https://github.com/remixjc/Magic-Printer"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="设备工具" data-repo="InstallIPA">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/apps/InstallIPA.png" alt=""><h3><a href="/InstallIPA/">InstallIPA<svg><use href="#out"/></svg></a></h3></div>
+          <p>通过 USB 把已签名的 IPA 安装到 iPhone 或 iPad。</p>
+          <a class="source" aria-label="InstallIPA 的 GitHub 仓库" href="https://github.com/remixjc/InstallIPA"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="设备工具" data-repo="InstallAPK">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/apps/InstallAPK.png" alt=""><h3><a href="/InstallAPK/">InstallAPK<svg><use href="#out"/></svg></a></h3></div>
+          <p>拖入 APK 文件，安装到 Android 真机或模拟器。</p>
+          <a class="source" aria-label="InstallAPK 的 GitHub 仓库" href="https://github.com/remixjc/InstallAPK"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="网络与服务" data-repo="TunnelOne">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/apps/TunnelOne.png" alt=""><h3><a href="/TunnelOne/">TunnelOne<svg><use href="#out"/></svg></a></h3></div>
+          <p>按 WireGuard 隧道设置系统代理偏好。</p>
+          <a class="source" aria-label="TunnelOne 的 GitHub 仓库" href="https://github.com/remixjc/TunnelOne"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="设备工具" data-repo="comHelper">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/comHelper">ComHelper<svg><use href="#out"/></svg></a></h3></div>
+          <p>直接在浏览器中调试串口设备。</p>
+        </article>
+        <article data-category="设备工具" data-repo="Redmi_AX3000_Controller">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/Redmi_AX3000_Controller">Redmi AX3000 控制台<svg><use href="#out"/></svg></a></h3></div>
+          <p>在 Mac 上查看红米 AX3000 的运行状态和联网设备。</p>
+        </article>
+        <article data-category="网络与服务" data-repo="wireguard-tools-gui-for-mac">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="/wireguard-tools-gui-for-mac/">WireGuard Tray<svg><use href="#out"/></svg></a></h3></div>
+          <p>在 macOS 菜单栏启停 WireGuard 隧道。</p>
+          <a class="source" aria-label="WireGuard Tray 的 GitHub 仓库" href="https://github.com/remixjc/wireguard-tools-gui-for-mac"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="网络与服务" data-repo="CertPilot">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/CertPilot">CertPilot<svg><use href="#out"/></svg></a></h3></div>
+          <p>在 Windows Server 上申请和自动续期 ACME 证书。</p>
+        </article>
+        <article data-category="网络与服务" data-repo="clash_party_utools">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/clash_party_utools">clash_party_utools<svg><use href="#out"/></svg></a></h3></div>
+          <p>用于控制 Clash Party 的 uTools 插件原型。</p>
+        </article>
+        <article data-category="网络与服务" data-repo="my-rules-override">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/my-rules-override">my-rules-override<svg><use href="#out"/></svg></a></h3></div>
+          <p>Clash Party 和 Mihomo 共用的路由规则。</p>
+        </article>
+        <article data-category="日常应用" data-repo="longPrintScreen-iOS">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/longPrintScreen-iOS">长卷<svg><use href="#out"/></svg></a></h3></div>
+          <p>自动识别 iPhone 截图的重叠部分，拼成一张长图。</p>
+        </article>
+        <article data-category="日常应用" data-repo="ios_systemstatus">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/ios_systemstatus">iOS 系统监控<svg><use href="#out"/></svg></a></h3></div>
+          <p>用 SwiftUI 展示 iPhone 系统状态和桌面小组件。</p>
+        </article>
+        <article data-category="日常应用" data-repo="weiboclient">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/weiboclient">微博桌面版<svg><use href="#out"/></svg></a></h3></div>
+          <p>面向 macOS 与 Windows 的微博桌面客户端原型。</p>
+        </article>
+        <article data-category="日常应用" data-repo="friendship">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/friendship">friendship<svg><use href="#out"/></svg></a></h3></div>
+          <p>基于 Node.js 与 SQLite 的考勤管理控制台。</p>
+        </article>
+        <article data-category="日常应用" data-repo="preference-coordinates">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="/preference-coordinates/">偏好坐标<svg><use href="#out"/></svg></a></h3></div>
+          <p>通过生活情境探索四个维度的人格偏好。</p>
+          <a class="source" aria-label="偏好坐标 的 GitHub 仓库" href="https://github.com/remixjc/preference-coordinates"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="日常应用" data-repo="funny-moyu">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="/funny-moyu/">节前摸鱼研究所<svg><use href="#out"/></svg></a></h3></div>
+          <p>查看假期倒计时，测测自己的摸鱼能力。</p>
+          <a class="source" aria-label="节前摸鱼研究所 的 GitHub 仓库" href="https://github.com/remixjc/funny-moyu"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="games-nav">
+          <div class="project-name"><svg><use href="#pad"/></svg><h3><a href="/games-nav/">网页游戏厅<svg><use href="#out"/></svg></a></h3></div>
+          <p>按发布时间浏览我的网页游戏。</p>
+          <a class="source" aria-label="网页游戏厅 的 GitHub 仓库" href="https://github.com/remixjc/games-nav"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="corebreak">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/corebreak.webp" alt=""><h3><a href="/corebreak/">逆核战线<svg><use href="#out"/></svg></a></h3></div>
+          <p>驾驶「破晓」机甲，从六种技能中装配三种，突破三道防线，摧毁终极 AI 核心。</p>
+          <a class="source" aria-label="逆核战线 的 GitHub 仓库" href="https://github.com/remixjc/corebreak"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="night-market-hour">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/night-market-hour.webp" alt=""><h3><a href="/night-market-hour/">收摊前一小时<svg><use href="#out"/></svg></a></h3></div>
+          <p>带着 ¥120 开烤串摊，三轮进货、定价、接团单，算算收摊时赚了多少。</p>
+          <a class="source" aria-label="收摊前一小时 的 GitHub 仓库" href="https://github.com/remixjc/night-market-hour"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="Play3D">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/prism.webp" alt=""><h3><a href="/Play3D/">折光<svg><use href="#out"/></svg></a></h3></div>
+          <p>操纵挡板接住弹球，打穿三组霓虹砖阵。</p>
+          <a class="source" aria-label="折光 的 GitHub 仓库" href="https://github.com/remixjc/Play3D"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="yanlanjianghu">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/wuxia.webp" alt=""><h3><a href="/yanlanjianghu/">烟岚江湖<svg><use href="#out"/></svg></a></h3></div>
+          <p>走访山村、拜师习武，在像素江湖接下你的第一桩委托。</p>
+          <a class="source" aria-label="烟岚江湖 的 GitHub 仓库" href="https://github.com/remixjc/yanlanjianghu"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="shuangjielong">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/neon.webp" alt=""><h3><a href="/shuangjielong/">霓虹破阵<svg><use href="#out"/></svg></a></h3></div>
+          <p>穿过雨夜码头的三个战区，用连击和闪避打倒码头监工。</p>
+          <a class="source" aria-label="霓虹破阵 的 GitHub 仓库" href="https://github.com/remixjc/shuangjielong"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="game-god">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/game-god.webp" alt=""><h3><a href="/game-god/">九霄问道<svg><use href="#out"/></svg></a></h3></div>
+          <p>从青云剑宗出发，习法术、破境界，闯幽冥秘境夺回九霄残卷。</p>
+          <a class="source" aria-label="九霄问道 的 GitHub 仓库" href="https://github.com/remixjc/game-god"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="game-legends">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/game-legends.webp" alt=""><h3><a href="/game-legends/">传奇红名村<svg><use href="#out"/></svg></a></h3></div>
+          <p>在红名村校场挑战好友或 AI，出村刷怪、拾取装备，再去红魔禁地挑战首领。</p>
+          <a class="source" aria-label="传奇红名村 的 GitHub 仓库" href="https://github.com/remixjc/game-legends"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="scanboom">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/mines.webp" alt=""><h3><a href="/scanboom/">3D 扫雷<svg><use href="#out"/></svg></a></h3></div>
+          <p>转动立体棋盘，循着数字标出地雷，翻开所有安全格。</p>
+          <a class="source" aria-label="3D 扫雷 的 GitHub 仓库" href="https://github.com/remixjc/scanboom"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="doupocangqiong-webgame">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/flame.webp" alt=""><h3><a href="/doupocangqiong-webgame/">斗破苍穹 · 异火之路<svg><use href="#out"/></svg></a></h3></div>
+          <p>从乌坦城出发，一路战斗、炼药，踏上寻找异火的旅程。</p>
+          <a class="source" aria-label="斗破苍穹 · 异火之路 的 GitHub 仓库" href="https://github.com/remixjc/doupocangqiong-webgame"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="neon-rift">
+          <div class="project-name"><img loading="lazy" width="44" height="44" src="assets/games/neon-rift.webp" alt=""><h3><a href="/neon-rift/">霓虹裂隙<svg><use href="#out"/></svg></a></h3></div>
+          <p>单指滑动瞄准红色核心，用五连击触发三秒无限弹药，击退五波无人机。</p>
+          <a class="source" aria-label="霓虹裂隙 的 GitHub 仓库" href="https://github.com/remixjc/neon-rift"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="游戏" data-repo="game-ember-protocol">
+          <div class="project-name"><svg><use href="#pad"/></svg><h3><a href="https://github.com/remixjc/game-ember-protocol">余烬协议<svg><use href="#out"/></svg></a></h3></div>
+          <p>用 Godot 制作的离线俯视角动作游戏。</p>
+        </article>
+        <article data-category="开发与扩展" data-repo="GoogleTranslate">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/GoogleTranslate">GoogleTranslate<svg><use href="#out"/></svg></a></h3></div>
+          <p>早期的 C# 在线翻译工具。</p>
+        </article>
+        <article data-category="开发与扩展" data-repo="googletranslate-.netcore">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/googletranslate-.netcore">googletranslate-.netcore<svg><use href="#out"/></svg></a></h3></div>
+          <p>翻译工具的 .NET Core 版本。</p>
+        </article>
+        <article data-category="开发与扩展" data-repo="googletranslate-nodejs">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/googletranslate-nodejs">googletranslate-nodejs<svg><use href="#out"/></svg></a></h3></div>
+          <p>翻译工具的 Node.js 版本。</p>
+        </article>
+        <article data-category="开发与扩展" data-repo="googletranslate-wx">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/googletranslate-wx">转运草<svg><use href="#out"/></svg></a></h3></div>
+          <p>微信小程序版翻译工具。</p>
+        </article>
+        <article data-category="开发与扩展" data-repo="QJAlert">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/QJAlert">QJAlert<svg><use href="#out"/></svg></a></h3></div>
+          <p>自定义网页弹窗组件。</p>
+        </article>
+        <article data-category="开发与扩展" data-repo="m3u8-dl-browser-widget">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="/m3u8-dl-browser-widget/">m3u8-dl 浏览器扩展<svg><use href="#out"/></svg></a></h3></div>
+          <p>为 m3u8-dl WebUI 配套的 Chrome 扩展。</p>
+          <a class="source" aria-label="m3u8-dl 浏览器扩展 的 GitHub 仓库" href="https://github.com/remixjc/m3u8-dl-browser-widget"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="文档与记录" data-repo="superba-doc">
+          <div class="project-name"><svg><use href="#book"/></svg><h3><a href="/superba-doc/">Superba 中文指南<svg><use href="#out"/></svg></a></h3></div>
+          <p>为 Superba 编写的社区中文上手指南。</p>
+          <a class="source" aria-label="Superba 中文指南 的 GitHub 仓库" href="https://github.com/remixjc/superba-doc"><svg><use href="#github"/></svg></a>
+        </article>
+        <article data-category="文档与记录" data-repo="solo-blog">
+          <div class="project-name"><svg><use href="#book"/></svg><h3><a href="https://github.com/remixjc/solo-blog">solo-blog<svg><use href="#out"/></svg></a></h3></div>
+          <p>技术博客，记录 Docker 备份、GitLab 部署等实践。</p>
+        </article>
+        <article data-category="文档与记录" data-repo="python">
+          <div class="project-name"><svg><use href="#book"/></svg><h3><a href="https://github.com/remixjc/python">python<svg><use href="#out"/></svg></a></h3></div>
+          <p>Python 学习笔记。</p>
+        </article>
+        <article data-category="文档与记录" data-repo="awesome-python3-webapp-personal">
+          <div class="project-name"><svg><use href="#book"/></svg><h3><a href="https://github.com/remixjc/awesome-python3-webapp-personal">Python Web 学习资料<svg><use href="#out"/></svg></a></h3></div>
+          <p>Python Web 教程学习资料。</p>
+        </article>
+        <article data-category="文档与记录" data-repo="remixjc">
+          <div class="project-name"><svg><use href="#book"/></svg><h3><a href="https://github.com/remixjc/remixjc">GitHub 个人页<svg><use href="#out"/></svg></a></h3></div>
+          <p>GitHub 个人介绍、项目索引和像素图形资源。</p>
+        </article>
+        <article data-category="其他" data-repo="mr_helper">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/mr_helper">mr_helper<svg><use href="#out"/></svg></a></h3></div>
+          <p>Microsoft Rewards 任务助手。</p>
+        </article>
+        <article data-category="其他" data-repo="JableTVDownload">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/JableTVDownload">JableTVDownload<svg><use href="#out"/></svg></a></h3></div>
+          <p>Jable 视频下载辅助工具。</p>
+        </article>
+        <article data-category="其他" data-repo="shylot.github.io">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/shylot.github.io">shylot.github.io<svg><use href="#out"/></svg></a></h3></div>
+          <p>早期的静态博客站点。</p>
+        </article>
+        <article data-category="其他" data-repo="my-owner">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/my-owner">my-owner<svg><use href="#out"/></svg></a></h3></div>
+          <p>个人 Worker 脚本与版本记录。</p>
+        </article>
+        <article data-category="其他" data-repo="DeveloperDiary">
+          <div class="project-name"><svg><use href="#code"/></svg><h3><a href="https://github.com/remixjc/DeveloperDiary">DeveloperDiary<svg><use href="#out"/></svg></a></h3></div>
+          <p>开发日记预留仓库，暂未发布内容。</p>
+        </article>
+        <article data-category="文档与记录" data-repo="remixjc.github.io">
+          <div class="project-name"><svg><use href="#book"/></svg><h3><a href="https://github.com/remixjc/remixjc.github.io">Jacob 个人主页<svg><use href="#out"/></svg></a></h3></div>
+          <p>本站源码，收录游戏、工具与开发记录。</p>
+        </article>
+      </div>
+      <div class="empty" hidden>没有找到匹配的项目。<button>清空搜索和筛选</button></div>
+      <button id="more" hidden></button>
+    </section>
+
+    <section class="wrap block" id="about" aria-labelledby="about-title">
+      <h2 id="about-title"><svg><use href="#code"/></svg>关于我</h2>
+      <div class="story">
+        <p>我是 Jacob，在 GitHub 上用 <a href="https://github.com/remixjc">@remixjc</a> 这个名字。2019 年，我用 C# 写了一个翻译工具，后来又把它做成了微信小程序。现在，我主要用 TypeScript、Swift 和 Go，开发桌面工具和移动应用。</p>
+        <p>我的项目常从一个具体的问题开始。开发板还没到手，怎么测试串口通信？我给<a href="/SerilaPortHelper/">串口助手</a>加了模拟设备。想在手机上打印文件，就做了<a href="/Magic-Printer/">魔法打印大师</a>。</p>
+        <p>写游戏时，我喜欢让玩家自己做取舍。比如在<a href="/night-market-hour/">《收摊前一小时》</a>里，开摊时只有 120 元。你会多备几份烤串，还是留点钱等下一轮客人？</p>
+        <a class="talk" href="https://github.com/remixjc/remixjc/issues">在 GitHub 上聊聊<svg><use href="#out"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Jacob · remixjc</span><a href="#home">回到顶部<svg class="reverse"><use href="#down"/></svg></a></footer>
 </body>
 </html>
