@@ -44,6 +44,7 @@ function updateControls() {
   next.disabled = games.scrollWidth - games.clientWidth - games.scrollLeft < 2;
 }
 function browse(direction) {
+  if (games.children.length < 2) return;
   const step = games.children[1].offsetLeft - games.children[0].offsetLeft;
   const count = Math.max(1, Math.round(games.clientWidth / step));
   games.scrollBy({ left: direction * step * count });
@@ -57,7 +58,7 @@ updateControls();
 
 const filters = document.querySelector('.filters');
 const search = document.querySelector('input[type=search]');
-const projects = [...document.querySelectorAll('#list article')];
+let projects = [...document.querySelectorAll('#list article')];
 const more = document.querySelector('#more');
 const empty = document.querySelector('.empty');
 const summary = document.querySelector('[role=status]');
@@ -111,3 +112,80 @@ more.addEventListener('click', () => {
 filters.hidden = false;
 search.parentElement.hidden = false;
 showProjects();
+
+// The hand-written cards double as the offline view and editorial overrides.
+// Add newly discovered work first, retaining the original curated order below it.
+function gameCard(game) {
+  const card = games.firstElementChild.cloneNode(true);
+  card.href = '/' + game.repo + '/';
+  card.querySelector('strong').textContent = game.title;
+  card.querySelector('small').textContent = game.genre;
+  const image = card.querySelector('img');
+  image.addEventListener('error', () => { image.src = 'assets/skyline.webp'; }, { once: true });
+  image.src = game.image;
+  return card;
+}
+
+function projectCard(project, game) {
+  const card = document.createElement('article');
+  const title = game?.title || project.repo;
+  const repoLink = 'https://github.com/remixjc/' + project.repo;
+  card.dataset.repo = project.repo;
+  card.dataset.category = project.category;
+  card.innerHTML = '<div class="project-name"><svg><use href="#code"/></svg>' +
+    '<h3><a><svg><use href="#out"/></svg></a></h3></div><p></p>';
+  const link = card.querySelector('a');
+  link.prepend(title);
+  link.href = repoLink;
+  card.querySelector('p').textContent = game?.description || project.description ||
+    (project.language ? project.language + ' 项目，查看 GitHub 仓库了解详情。' : '在 GitHub 上查看项目进展。');
+  if (project.category === '游戏') card.querySelector('use').setAttribute('href', '#pad');
+  if (game) {
+    link.href = '/' + project.repo + '/';
+    const source = document.createElement('a');
+    source.className = 'source';
+    source.href = repoLink;
+    source.setAttribute('aria-label', title + ' 的 GitHub 仓库');
+    source.innerHTML = '<svg><use href="#github"/></svg>';
+    card.append(source);
+  }
+  return card;
+}
+
+function applyCatalog(data) {
+  const playable = new Map(data.games.map(game => [game.repo, game]));
+  const listed = new Set(data.projects.map(project => project.repo));
+  const existing = new Set(projects.map(card => card.dataset.repo));
+  const covers = new Map([...games.children].map(card => [card.pathname.split('/')[1], card]));
+  const additions = data.games.filter(game => !covers.has(game.repo)).map(gameCard);
+  const newProjects = data.projects.filter(project => !existing.has(project.repo))
+    .map(project => projectCard(project, playable.get(project.repo)));
+
+  for (const [name, cover] of covers) {
+    if (!playable.has(name)) cover.remove();
+  }
+  games.prepend(...additions);
+  games.setAttribute('aria-label', data.games.length + ' 款网页游戏，左右滑动浏览');
+  controls.hidden = data.games.length < 2;
+  updateControls();
+
+  for (const card of projects) {
+    const repo = card.dataset.repo;
+    if (!listed.has(repo)) {
+      card.remove();
+    } else if (covers.has(repo) && !playable.has(repo)) {
+      card.querySelector('h3 a').href = 'https://github.com/remixjc/' + repo;
+      card.querySelector('.source')?.remove();
+    } else if (!covers.has(repo) && playable.has(repo)) {
+      card.replaceWith(projectCard(data.projects.find(p => p.repo === repo), playable.get(repo)));
+    }
+  }
+  document.querySelector('#list').prepend(...newProjects);
+  projects = [...document.querySelectorAll('#list article')];
+  showProjects();
+}
+
+import('/games-nav/sync.js')
+  .then(module => module.loadCatalog())
+  .then(applyCatalog)
+  .catch(error => console.warn('目录暂时不可用，保留内置项目', error));
